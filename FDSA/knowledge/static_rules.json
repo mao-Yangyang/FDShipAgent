@@ -1,0 +1,34 @@
+[
+  {
+    "id": "colreg-7",
+    "text": "碰撞风险评估须使用足够信息；不能依赖稀少观测作出确定假设。",
+    "kind": "regulation_summary",
+    "source": "https://www.navcen.uscg.gov/navigation-rules-amalgamated#rule7",
+    "version": "international-2024",
+    "mandatory": true
+  },
+  {
+    "id": "colreg-8",
+    "text": "避碰行动应及时、明显，保持安全通过距离，并持续检查至双方驶过清爽；必要时可减速、停止推进。",
+    "kind": "regulation_summary",
+    "source": "https://www.navcen.uscg.gov/navigation-rules-amalgamated#rule8",
+    "version": "international-2024",
+    "mandatory": true
+  },
+  {
+    "id": "colreg-15",
+    "text": "互见的两机动船存在交叉碰撞风险时，右舷有他船者让路，并在可行情形下避免横越他船船首。",
+    "kind": "regulation_summary",
+    "source": "https://www.navcen.uscg.gov/navigation-rules-amalgamated#rule15",
+    "version": "international-2024",
+    "mandatory": true
+  },
+  {
+    "id": "colreg-16-17",
+    "text": "让路船应及早采取明显行动；直航船通常保向保速，必要条件下也应采取有助避碰的行动。",
+    "kind": "regulation_summary",
+    "source": "https://www.navcen.uscg.gov/navigation-rules-amalgamated#rule17",
+    "version": "international-2024",
+    "mandatory": true
+  }
+]

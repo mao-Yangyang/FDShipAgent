@@ -1,0 +1,5 @@
+API-Key.txt
+.env
+__pycache__/
+outputs/
+.venv/

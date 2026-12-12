@@ -1,0 +1,460 @@
+{
+  "version": 1,
+  "integration_dt": 0.2,
+  "decision_dt": 4,
+  "timeout_s": 2000,
+  "turbines": [
+    {
+      "id": "T1",
+      "center": [
+        345,
+        575
+      ]
+    },
+    {
+      "id": "T2",
+      "center": [
+        575,
+        575
+      ]
+    },
+    {
+      "id": "T3",
+      "center": [
+        805,
+        575
+      ]
+    },
+    {
+      "id": "T5",
+      "center": [
+        345,
+        345
+      ]
+    },
+    {
+      "id": "T6",
+      "center": [
+        575,
+        345
+      ]
+    },
+    {
+      "id": "T7",
+      "center": [
+        805,
+        345
+      ]
+    }
+  ],
+  "local_facility": {
+    "foundation_radius": 6.25,
+    "work_radius": 23.75,
+    "landing_offset_m": 20.5,
+    "approach_heading_deg": 90
+  },
+  "mission": [
+    {
+      "site": "T1",
+      "window": [
+        50,
+        240
+      ],
+      "service_s": 12
+    },
+    {
+      "site": "T2",
+      "window": [
+        140,
+        410
+      ],
+      "service_s": 12
+    },
+    {
+      "site": "T3",
+      "window": [
+        230,
+        580
+      ],
+      "service_s": 12
+    }
+  ],
+  "environment": {
+    "current_model": "uniform_constant",
+    "current_velocity_mps": [
+      0,
+      0
+    ],
+    "note": "Calm-water baseline. Current is a configurable experiment input; not reconstructed accident weather. Wind and waves are not yet simulated."
+  },
+  "survey_quality": {
+    "min_speed": 0.8,
+    "max_speed": 1.8,
+    "cross_track_tolerance": 1.0,
+    "heading_tolerance_deg": 5,
+    "lead_distance_m": 12,
+    "missing_tolerance_m": 0.1
+  },
+  "survey_segments": [
+    {
+      "id": "S1",
+      "start": [
+        290.63,
+        502
+      ],
+      "end": [
+        290.63,
+        395
+      ],
+      "owner": "A"
+    },
+    {
+      "id": "S2",
+      "start": [
+        370.63,
+        395
+      ],
+      "end": [
+        370.63,
+        525
+      ],
+      "owner": "A"
+    },
+    {
+      "id": "S3",
+      "start": [
+        450.63,
+        525
+      ],
+      "end": [
+        450.63,
+        395
+      ],
+      "owner": "A"
+    },
+    {
+      "id": "S4",
+      "start": [
+        530.63,
+        395
+      ],
+      "end": [
+        530.63,
+        525
+      ],
+      "owner": "A"
+    },
+    {
+      "id": "S5",
+      "start": [
+        610.63,
+        525
+      ],
+      "end": [
+        610.63,
+        395
+      ],
+      "owner": "A"
+    },
+    {
+      "id": "S6",
+      "start": [
+        689.38,
+        395
+      ],
+      "end": [
+        689.38,
+        525
+      ],
+      "owner": "A"
+    }
+  ],
+  "vessels": [
+    {
+      "id": "A",
+      "label": "测量船",
+      "start": [
+        290.63,
+        502
+      ],
+      "heading_deg": -90,
+      "initial_speed": 1.5,
+      "radius": 3,
+      "dynamics": {
+        "max_speed": 2.5,
+        "acceleration": 0.4,
+        "deceleration": 0.5,
+        "max_yaw_rate_deg": 20,
+        "min_turn_radius": 8,
+        "can_turn_in_place": false,
+        "hotel_energy_per_s": 1,
+        "motion_energy_per_m": 0.2,
+        "max_yaw_acceleration_deg": 8,
+        "model": "fossen_3dof"
+      },
+      "hydrodynamics": {
+        "length_m": 4.58,
+        "beam_m": 2.2,
+        "mass_kg": 900,
+        "yaw_inertia_kg_m2": 1800,
+        "added_mass": [
+          90,
+          900,
+          3000
+        ],
+        "linear_damping": [
+          90,
+          700,
+          1900
+        ],
+        "quadratic_damping": [
+          70,
+          600,
+          5000
+        ],
+        "actuator": {
+          "type": "twin_azimuth",
+          "arm_m": 0.75,
+          "max_thrust_n": 700,
+          "thrust_coefficient": 0.02,
+          "motor_time_constant_s": 0.25,
+          "azimuth_time_constant_s": 0.4,
+          "azimuth_rate_deg_s": 90,
+          "max_shaft_acceleration_rad_s2": 150
+        },
+        "controller": {
+          "speed_gain_s_inv": 1.2,
+          "speed_integral_gain": 0.04,
+          "heading_gain_s_inv": 0.5,
+          "yaw_gain_s_inv": 1.0,
+          "position_gain_s_inv": 0.35,
+          "hold_speed_mps": 0.6,
+          "lateral_gain_s_inv": 1.2,
+          "lateral_acceleration_mps2": 0.4
+        },
+        "provenance": {
+          "status": "nominal_experiment_not_calibrated",
+          "report_url": "https://assets.publishing.service.gov.uk/media/6aaba072086ce7c57b8185e0/2026-IceniLegend-X18-InterimReport.pdf",
+          "length_basis": "MAIB X18 length reference; B is a hypothetical compatible USV",
+          "other_parameters": "Beam, mass, inertia, added mass, damping, actuators and gains are explicit experiment assumptions. MAIB gross tonnage is not displacement mass."
+        }
+      }
+    },
+    {
+      "id": "B",
+      "label": "返航船",
+      "start": [
+        660,
+        395.75
+      ],
+      "heading_deg": 180,
+      "initial_speed": 0,
+      "radius": 3,
+      "dynamics": {
+        "max_speed": 3.5,
+        "acceleration": 0.4,
+        "deceleration": 0.5,
+        "max_yaw_rate_deg": 20,
+        "min_turn_radius": 2,
+        "can_turn_in_place": true,
+        "hotel_energy_per_s": 1,
+        "motion_energy_per_m": 0.2,
+        "model": "fossen_3dof"
+      },
+      "hydrodynamics": {
+        "length_m": 4.58,
+        "beam_m": 2.2,
+        "mass_kg": 900,
+        "yaw_inertia_kg_m2": 1800,
+        "added_mass": [
+          90,
+          900,
+          3000
+        ],
+        "linear_damping": [
+          90,
+          700,
+          1900
+        ],
+        "quadratic_damping": [
+          70,
+          600,
+          5000
+        ],
+        "actuator": {
+          "type": "twin_azimuth",
+          "arm_m": 0.75,
+          "max_thrust_n": 700,
+          "thrust_coefficient": 0.02,
+          "motor_time_constant_s": 0.25,
+          "azimuth_time_constant_s": 0.4,
+          "azimuth_rate_deg_s": 90,
+          "max_shaft_acceleration_rad_s2": 150
+        },
+        "controller": {
+          "speed_gain_s_inv": 1.2,
+          "speed_integral_gain": 0.04,
+          "heading_gain_s_inv": 0.5,
+          "yaw_gain_s_inv": 1.0,
+          "position_gain_s_inv": 0.35,
+          "hold_speed_mps": 0.6,
+          "lateral_gain_s_inv": 1.2,
+          "lateral_acceleration_mps2": 0.4
+        },
+        "provenance": {
+          "status": "nominal_experiment_not_calibrated",
+          "report_url": "https://assets.publishing.service.gov.uk/media/6aaba072086ce7c57b8185e0/2026-IceniLegend-X18-InterimReport.pdf",
+          "length_basis": "MAIB X18 length reference; B is a hypothetical compatible USV",
+          "other_parameters": "Beam, mass, inertia, added mass, damping, actuators and gains are explicit experiment assumptions. MAIB gross tonnage is not displacement mass."
+        }
+      },
+      "goal": [
+        180,
+        155
+      ]
+    },
+    {
+      "id": "C",
+      "label": "人员运输船",
+      "start": [
+        200,
+        180
+      ],
+      "heading_deg": 30,
+      "initial_speed": 0,
+      "radius": 12,
+      "dynamics": {
+        "max_speed": 4.5,
+        "acceleration": 0.4,
+        "deceleration": 0.5,
+        "max_yaw_rate_deg": 12,
+        "min_turn_radius": 10,
+        "can_turn_in_place": false,
+        "hotel_energy_per_s": 1,
+        "motion_energy_per_m": 0.2,
+        "model": "fossen_3dof"
+      },
+      "hydrodynamics": {
+        "length_m": 22.4,
+        "beam_m": 7.5,
+        "mass_kg": 45000,
+        "yaw_inertia_kg_m2": 1700000,
+        "added_mass": [
+          4500,
+          36000,
+          2000000
+        ],
+        "linear_damping": [
+          3000,
+          60000,
+          250000.0
+        ],
+        "quadratic_damping": [
+          1000,
+          50000,
+          400000.0
+        ],
+        "actuator": {
+          "type": "twin_azimuth",
+          "arm_m": 2.5,
+          "max_thrust_n": 35000,
+          "thrust_coefficient": 20,
+          "motor_time_constant_s": 0.5,
+          "azimuth_time_constant_s": 1.0,
+          "azimuth_rate_deg_s": 30,
+          "max_shaft_acceleration_rad_s2": 15
+        },
+        "controller": {
+          "speed_gain_s_inv": 0.8,
+          "speed_integral_gain": 0.04,
+          "heading_gain_s_inv": 0.25,
+          "yaw_gain_s_inv": 0.6,
+          "position_gain_s_inv": 0.2,
+          "hold_speed_mps": 0.7,
+          "lateral_gain_s_inv": 0.8,
+          "lateral_acceleration_mps2": 0.3
+        },
+        "provenance": {
+          "status": "nominal_experiment_not_calibrated",
+          "report_url": "https://assets.publishing.service.gov.uk/media/6aaba072086ce7c57b8185e0/2026-IceniLegend-X18-InterimReport.pdf",
+          "length_basis": "MAIB Iceni Legend length reference",
+          "other_parameters": "Beam, mass, inertia, added mass, damping, actuators and gains are explicit experiment assumptions. MAIB gross tonnage is not displacement mass."
+        }
+      }
+    },
+    {
+      "id": "D",
+      "label": "维护船",
+      "start": [
+        850,
+        608.75
+      ],
+      "heading_deg": -30,
+      "initial_speed": 0,
+      "radius": 10,
+      "dynamics": {
+        "max_speed": 2,
+        "acceleration": 0.3,
+        "deceleration": 0.4,
+        "max_yaw_rate_deg": 12,
+        "min_turn_radius": 8,
+        "can_turn_in_place": false,
+        "hotel_energy_per_s": 1,
+        "motion_energy_per_m": 0.2,
+        "model": "fossen_3dof"
+      },
+      "hydrodynamics": {
+        "length_m": 18,
+        "beam_m": 5,
+        "mass_kg": 25000,
+        "yaw_inertia_kg_m2": 750000,
+        "added_mass": [
+          2500,
+          20000,
+          1000000
+        ],
+        "linear_damping": [
+          1800,
+          30000,
+          90000.0
+        ],
+        "quadratic_damping": [
+          700,
+          20000,
+          100000.0
+        ],
+        "actuator": {
+          "type": "twin_azimuth",
+          "arm_m": 1.8,
+          "max_thrust_n": 20000,
+          "thrust_coefficient": 16,
+          "motor_time_constant_s": 0.5,
+          "azimuth_time_constant_s": 1.0,
+          "azimuth_rate_deg_s": 30,
+          "max_shaft_acceleration_rad_s2": 15
+        },
+        "controller": {
+          "speed_gain_s_inv": 0.8,
+          "speed_integral_gain": 0.04,
+          "heading_gain_s_inv": 0.25,
+          "yaw_gain_s_inv": 0.6,
+          "position_gain_s_inv": 0.2,
+          "hold_speed_mps": 0.7,
+          "lateral_gain_s_inv": 0.8,
+          "lateral_acceleration_mps2": 0.3
+        },
+        "provenance": {
+          "status": "nominal_experiment_not_calibrated",
+          "report_url": "https://assets.publishing.service.gov.uk/media/6aaba072086ce7c57b8185e0/2026-IceniLegend-X18-InterimReport.pdf",
+          "length_basis": "researcher-defined maintenance vessel",
+          "other_parameters": "Beam, mass, inertia, added mass, damping, actuators and gains are explicit experiment assumptions. MAIB gross tonnage is not displacement mass."
+        }
+      },
+      "goal": [
+        1040,
+        500
+      ],
+      "leave_s": 110
+    }
+  ]
+}
